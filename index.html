@@ -1,0 +1,165 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Luis Henrique 1.0</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #2d004d;
+        font-family: "Courier New", monospace;
+        color: white;
+        overflow: hidden;
+    }
+
+    .texture {
+        position: fixed;
+        inset: 0;
+        background: url('https://i.imgur.com/L1K8TcC.jpeg');
+        background-size: cover;
+        opacity: 0.18;
+        pointer-events: none;
+    }
+
+    .characters {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 20px;
+        align-items: end;
+    }
+
+    .characters img {
+        width: 140px;
+        image-rendering: pixelated;
+        transition: 0.8s;
+    }
+
+    .heart {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background: url('https://i.imgur.com/JrX0G1O.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+    }
+
+    .message-box {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #3c0066ee;
+        border: 2px solid #e7c6ff;
+        padding: 20px;
+        width: 320px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px #d9b3ff88;
+        text-align: center;
+        display: none;
+    }
+
+    .open-btn {
+        margin-top: 15px;
+        padding: 10px;
+        background: #b983ff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="texture"></div>
+
+<div class="characters">
+    <img id="char1" src="https://i.imgur.com/5bR0R9b.png">
+    <img id="char2" src="https://i.imgur.com/6P0F3dD.png">
+</div>
+
+<div class="message-box" id="msgBox">
+    <div class="text">
+My love can go where you don't know
+and I love to grow, where you don't know
+I know I'll always be like this
+Until I can find a cure
+If my love is my disease
+I will love you more and more
+– Yonlu
+
+(Eu te amo muito, meu bem! Te amo até o infinito.)
+    </div>
+    <button class="open-btn" onclick="msgBox.style.display='none'">Fechar</button>
+</div>
+
+<script>
+    const msgBox = document.getElementById("msgBox");
+    const char1 = document.getElementById("char1");
+    const char2 = document.getElementById("char2");
+
+    let hugging = false;
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") msgBox.style.display = "block";
+
+        if (e.key === " " && !hugging) {
+            hugging = true;
+            startHug();
+        }
+    });
+
+    function startHug() {
+        char1.style.transform = "translateX(20px)";
+        char2.style.transform = "translateX(-20px)";
+
+        setTimeout(() => spawnKissHearts(), 900);
+
+        setTimeout(() => {
+            char1.style.transform = "translateX(0)";
+            char2.style.transform = "translateX(0)";
+            hugging = false;
+        }, 2000);
+    }
+
+    function spawnHeart() {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.style.left = Math.random() * window.innerWidth + "px";
+        h.style.bottom = "0px";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 4000);
+    }
+
+    setInterval(spawnHeart, 700);
+
+    function spawnKissHearts() {
+        for (let i = 0; i < 10; i++) {
+            const h = document.createElement("div");
+            h.className = "heart";
+            h.style.width = "40px";
+            h.style.height = "40px";
+            h.style.left = (window.innerWidth / 2 - 40) + Math.random() * 80 + "px";
+            h.style.bottom = "160px";
+            h.style.animationDuration = "2.5s";
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 2500);
+        }
+    }
+</script>
+
+</body>
+</html>
